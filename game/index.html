@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangun Runtuh — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="toolbar" aria-label="Toolbar bangun">
+    <h1>Bangun Runtuh</h1>
+    <p class="sub">Physics sandbox — verlet engine tulis-sendiri</p>
+    <div class="group" id="tools">
+      <button data-tool="block" class="active">🧱 Balok</button>
+      <button data-tool="ball">🔴 Bola</button>
+      <button data-tool="wheel">🛞 Roda</button>
+      <button data-tool="rope">🪢 Tali</button>
+      <button data-tool="spring">〰️ Pegas</button>
+      <button data-tool="pin">📌 Pin</button>
+      <button data-tool="bomb">💣 Bom</button>
+      <button data-tool="erase">🧽 Hapus</button>
+      <button data-tool="drag">✋ Geser</button>
+    </div>
+    <p class="hint">Tool aktif: <strong id="tool-name">Balok</strong><br>
+    Klik-drag di arena untuk menaruh. Klik kanan / Esc batal.<br>
+    Pintasan: <kbd>Spasi</kbd> jalan/jeda · <kbd>R</kbd> reset · <kbd>G</kbd> balik gravitasi.</p>
+    <div class="group">
+      <button id="play-btn">⏸ Jeda (Spasi)</button>
+      <button id="reset-btn">↺ Reset (R)</button>
+      <button id="gravity-flip">⇅ Balik gravitasi (G)</button>
+    </div>
+    <div class="group">
+      <label>Gravitasi <span id="gravity-value">1.0×</span>
+        <input id="gravity-slider" type="range" min="0" max="2" step="0.1" value="1">
+      </label>
+    </div>
+    <div class="group" id="scenes">
+      <p class="label">Contoh scene:</p>
+      <button data-scene="tower">🏰 Menara</button>
+      <button data-scene="bridgeCar">🌉 Jembatan + Mobil</button>
+      <button data-scene="domino">🎲 Domino</button>
+      <button data-scene="catapult">💥 Ketapel</button>
+    </div>
+  </aside>
+  <main>
+    <canvas id="game" width="1280" height="720" aria-label="Bangun Runtuh: arena physics sandbox"></canvas>
+    <section id="panel" aria-label="Panel hasil">
+      <h2 id="scene-name">Menara</h2>
+      <p id="scene-hint"></p>
+      <ul>
+        <li id="stat-parts">Bagian: —</li>
+        <li id="stat-stability">—</li>
+        <li id="stat-vehicle">—</li>
+        <li id="stat-domino">—</li>
+        <li id="stat-time">Waktu: 0.0 dtk</li>
+        <li id="stat-placed">Kamu menaruh: 0</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./physics.js"></script>
+<script src="./scenes.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
